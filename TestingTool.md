@@ -35,7 +35,7 @@ To keep checks neat and easy to browse, the Testing Management Tool groups your 
 Every quality check card holds clear, practical fields so nothing is vague:
 * **Title:** A short name for what is being checked (for example: *Customer Login with Wrong Password*).
 * **Priority:** How urgent this check is — **Low**, **Medium**, **High**, or **Critical**.
-* **Status:** Current result — **Pending**, **Passed**, or **Failed**.
+* **Status:** Current result — **Pending**, **Pass**, **Fail**, or **Blocked**.
 * **Precautions (Before You Start):** Anything needed before testing (for example: *Use a test account with zero balance*).
 * **Step-by-Step Instructions:** Numbered actions anyone can follow (*1. Open login page, 2. Enter wrong password, 3. Click Sign In*).
 * **Expected Result:** What **should** happen (*App shows a friendly red message saying "Incorrect email or password"*).
@@ -91,7 +91,7 @@ flowchart LR
 | `client/src/pages/TestingPage.jsx` | Main page mounted at `/testing/:id`. Normalizes test records, loads instant local Dexie cache first, syncs remote `/api/testing/:id`, and handles CRUD + filtering. |
 | `client/src/components/Testing/TestingTabNav.jsx` | Category tab switcher (`functionality`, `usability`, `security`). |
 | `client/src/components/Testing/TestingMetricsBar.jsx` | Calculates and displays total tests, Passed, Failed, Pending counts, and live pass-rate progress bar. |
-| `client/src/components/Testing/TestingConstants.js` | Defines `TESTING_CATEGORIES`, `STATUS_OPTIONS` (`Pending`, `Passed`, `Failed`), and `PRIORITY_OPTIONS` (`Low`, `Medium`, `High`, `Critical`). |
+| `client/src/components/Testing/TestingConstants.js` | Defines `TESTING_CATEGORIES`, `STATUS_OPTIONS` (`Pending`, `Pass`, `Fail`, `Blocked`), and `PRIORITY_OPTIONS` (`Low`, `Medium`, `High`, `Critical`). |
 
 ## 3. Local Storage & Cloud Database Models
 

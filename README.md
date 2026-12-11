@@ -18,7 +18,7 @@ Every guide inside this folder is written in **clear, simple English** and follo
 1. [**PlatformOverview.md**](./PlatformOverview.md) — Market shift, 28 industry challenges solved, and Pay-As-You-Go Coin pricing.
 2. [**WebsitePortal.md**](./WebsitePortal.md) & [**TalentMarketplace.md**](./TalentMarketplace.md) — Public onboarding, 16 project guardrails, and 0%-commission Domain Squads.
 3. [**BluePrint.md**](./BluePrint.md) & [**ClientPanel.md**](./ClientPanel.md) — Reusable starter blueprints and live white-label client transparency.
-4. Read **Part 1** of any of the **7 Studio Tool Guides** below.
+4. Read **Part 1** of any of the **8 Studio Tool Guides** below.
 
 ### 3. Frontend Studio Engineer (`client/`, `website/`, `talents/`, `admin/`)
 1. [**DeveloperSetup.md**](./DeveloperSetup.md) & [**TechStack.md**](./TechStack.md) — Vite/Next ports, `<PwaOnlyRoute>`, and stealth Dexie storage.
@@ -36,14 +36,14 @@ Every guide inside this folder is written in **clear, simple English** and follo
 ```mermaid
 flowchart TB
     Overview["PlatformOverview.md\n& TechStack.md\n& DeveloperSetup.md"] --> PublicApps["Public Web Portals\n• WebsitePortal.md (website/)\n• TalentMarketplace.md (talents/)"]
-    Overview --> StudioApp["TruQalis Studio PWA (client/)\n• databaseTool.md\n• RestApiTool.md\n• documentSliceTool.md\n• ProjectManagementTool.md\n• TestingTool.md\n• AiApiModelConfigTool.md\n• StateTool.md\n• BluePrint.md & ClientPanel.md"]
+    Overview --> StudioApp["TruQalis Studio PWA (client/)\n• databaseTool.md\n• RestApiTool.md\n• documentSliceTool.md\n• UserFlowTool.md\n• ProjectManagementTool.md\n• TestingTool.md\n• AiApiModelConfigTool.md\n• StateTool.md\n• BluePrint.md & ClientPanel.md"]
     Overview --> AdminApp["Super-Admin Console (admin/)\n• AdminConsole.md"]
     Overview --> Backends["Core API & AI Servers\n• ServerBackend.md (server/)\n• MCP.md (mcp/)"]
 ```
 
 ---
 
-## Complete File Index (All 17 Guides)
+## Complete File Index (All 18 Guides)
 
 ### A. Platform Vision, Portals & Ecosystem
 | File | Part 1: Simple Guide | Part 2: Developer Reference |
@@ -56,12 +56,13 @@ flowchart TB
 
 ---
 
-### B. The 7 Core Studio Tools (`client/` + `server/` + `mcp/`)
+### B. The 8 Core Studio Tools (`client/` + `server/` + `mcp/`)
 | File | Part 1: Simple Guide | Part 2: Developer Reference |
 | :--- | :--- | :--- |
 | [**databaseTool.md**](./databaseTool.md) | Visual SQL tables & NoSQL collections, sample rows & exports | `DbSchemaPage.jsx`, 9 code generators, `Diagram` / `DevelopmentDatabase` & `dbmlWriter.js` |
 | [**RestApiTool.md**](./RestApiTool.md) | Visual API designer, DB field picker, Simulator & OpenAPI/Postman | `ApiBuilderPage.jsx`, `EndpointWidget/*`, `importExportUtils.js`, `ApiDesign` & `apiDocWriter.js` |
-| [**documentSliceTool.md**](./documentSliceTool.md) | 16-category **Slices**, **Architecture** diagrams, **Research** sheets & PDF **Composer** | `DocStudio.jsx`, `SliceCard.jsx`, `EditOverlay.jsx`, `FrdDocument` & `markdownWriter.js` |
+| [**documentSliceTool.md**](./documentSliceTool.md) | **Slices**, **Architecture** diagrams, **Research** sheets & PDF **Composer** | `DocStudio.jsx`, `SliceCard.jsx`, `EditOverlay.jsx`, `FrdDocument` & `markdownWriter.js` |
+| [**UserFlowTool.md**](./UserFlowTool.md) | Visual **User Flows**, 5-layer module planner, **Simulate** & Preview | `ScreenFlowPage.jsx`, `db.screenFlows`, `ScreenFlow`, `/api/screenflow/:id` & `writeUserFlow` |
 | [**ProjectManagementTool.md**](./ProjectManagementTool.md) | **Kanban Board**, **Sprint Planner**, **WBS** & **TimeFrame** schedule | `ManagementPage.jsx`, `Management*` models, `/api/management/*` & `tasksWriter.js` |
 | [**TestingTool.md**](./TestingTool.md) | **Functionality**, **Usability** & **Security** checklists + pass-rate bar | `TestingPage.jsx`, `TestingMetricsBar.jsx`, `TestingDesign`, `/api/testing/:id` & `testingWriter.js` |
 | [**AiApiModelConfigTool.md**](./AiApiModelConfigTool.md) | AI system prompts, `{{variables}}`, model dials & live cost calculator | `ApiModelOptimizerPage.jsx`, `TokenInspectorModal.jsx`, `ApiModelOptimizer` & `modelConfigWriter.js` |

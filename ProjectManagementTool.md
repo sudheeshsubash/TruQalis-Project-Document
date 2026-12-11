@@ -15,32 +15,26 @@ The **Project Management Tool** inside TruQalis is your team's daily action cent
 
 ---
 
-## Four Ways to View and Plan Your Work
-Different people like to track progress in different ways. This tool gives you **four connected views** of your project schedule:
+## Three Ways to View and Plan Your Work
+Different people like to track progress in different ways. This tool (labeled **Project Maintenance** on the Project Overview) gives you **three connected views** of your project schedule:
 
-### 1. Visual Task Board (Kanban Board)
+### 1. Tasks (Visual Task Board / Kanban Board)
 Think of sticky notes arranged in clean columns on a wall:
 * **To Do:** Tasks waiting to be started.
 * **In Progress:** Work team members are actively building right now.
 * **In Review:** Finished work being checked or tested before approval.
 * **Done:** Completed work ready for delivery!
-* Simply **drag and drop** task cards from one column to the next as work moves forward, set priority badges (*Low, Medium, High, Critical*), and add clear descriptions.
+* Simply **drag and drop** task cards from one column to the next as work moves forward, set priority badges (*Low Priority, Medium Priority, High Priority*), and add clear descriptions.
 
-### 2. Sprint Planner (Focused Time Cycles)
-Instead of trying to build an entire 6-month project all at once, teams work best in short, focused 1-week or 2-week cycles called **Sprints**:
-* Create named Sprints (for example: *Sprint 1 — User Sign-In & Profiles*, *Sprint 2 — Product Catalog*, *Sprint 3 — Checkout & Payments*).
-* Assign tasks from your backlog into each Sprint so every teammate knows this week's exact goal.
-* Track how fast your team completes each cycle without burning out.
-
-### 3. Work Breakdown View (WBS Planner)
-Big goals can feel overwhelming until you split them into smaller building blocks:
-* Start with a major milestone (like **Customer Checkout**).
-* Break it down into smaller steps (*Cart Summary Screen*, *Discount Code Check*, *Payment Gateway Connection*, *Receipt Email*).
-* Nothing slips through the cracks, and estimating time becomes much more accurate.
-
-### 4. Timeline & Schedule View (TimeFrame)
+### 2. TimeFrame (Timeline & Schedule View)
 * See how your tasks and phases line up across calendar dates.
 * Helps project managers and agency owners coordinate handoffs, plan launch dates, and share realistic schedules with clients.
+
+### 3. Sprint (Sprint Planner)
+Instead of trying to build an entire 6-month project all at once, teams work best in short, focused 1-week or 2-week cycles called **Sprints**:
+* Create named Sprints (for example: *Sprint 1 — User Sign-In & Profiles*, *Sprint 2 — Product Catalog*, *Sprint 3 — Checkout & Payments*) or keep items in **Backlog**.
+* Assign tasks from your backlog into each Sprint so every teammate knows this week's exact goal.
+* Track how fast your team completes each cycle without burning out.
 
 ---
 

@@ -26,7 +26,7 @@ Clicking the **pencil** icon on any module opens the **Module Plan** modal:
    - **Text Explanation** tab: Freeform layout notes, typography, colors, or Figma references.
 3. **Events:** Define JS/UI events (`onClick`, `onSubmit`, `onChange`, etc.) and actions (`Navigate to Module`, `Open Popup / Modal`, `Call API`, `Update State`, `Show Toast / Alert`, `Run Custom JS / Package`) with optional target module links.
 4. **API Integration:** Document backend endpoints consumed by the module.
-5. **Dynamic Content & Performance:** Define state bindings, loading/error states, lazy loading, and caching notes.
+5. **Dynamic Content & Performance:** Define state bindings, default UI states (*Loading Skeleton, Empty State, Error Retry, Optimistic Update*), lazy loading, and caching notes.
 
 ---
 
@@ -50,7 +50,11 @@ Click the green **Play** icon on any `INITIAL MODULE` card to open a focused **M
 
 ---
 
-## 5. Data & MCP Integration
+---
+
+# Part 2: Developer Reference
+
+> **For Developers:** This section maps the **UserFlow Tool** (`ScreenFlowPage`) to its local Dexie store, MongoDB collection, Express route, and MCP writer.
 
 - **Storage:** Saved locally in IndexedDB (`db.screenFlows`) and synced to MongoDB (`ScreenFlow` collection via `PUT /api/screenflow/:id`) with `flows: [{ id, name, modules, edges }]`.
 - **MCP Tool (`writeUserFlow`):** Supports `# [flow] Flow Name`, `## [module] Title (route: /path, initial: true)`, 5-layer planner bullets (`description`, `visual`, `events`, `api`, `dynamic`, `performance`), and `## Transitions`.

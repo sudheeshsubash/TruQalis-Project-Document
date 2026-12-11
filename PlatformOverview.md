@@ -79,7 +79,7 @@ TruQalis has **zero monthly subscriptions** and **zero per-seat fees**. Instead,
 | Coin / Benefit | How It Works | What You Get |
 | :--- | :--- | :--- |
 | **Welcome Gift (1 Free Coin)** | Automatically gifted to every new verified account | Launch and build your very first full project for **30 calendar days** completely free — no credit card required! |
-| **Project Credit Coin** | **1 Coin** launches **1 brand-new project** | **30 full days** of 100% unlocked access to all 7 Studio tools, all AI Connection (MCP) features, Living Project Memory, and **unlimited teammates**. |
+| **Project Credit Coin** | **1 Coin** launches **1 brand-new project** | **30 full days** of 100% unlocked access to all 8 Studio tools, all AI Connection (MCP) features, Living Project Memory, and **unlimited teammates**. |
 | **Project Renew Coin** | **1 Coin** extends or wakes up any existing project | Adds **+30 calendar days** anytime. If a project expires while you wait 3 or 6 months for client feedback, **0% of your data is lost** and it costs **\$0** while resting! |
 | **Lead Reveal Coin** *(Upcoming)* | Unlocks verified client project briefs in the Talent Marketplace | Connect directly with real clients while TruQalis takes **0% commission** from your project earnings! |
 
@@ -115,12 +115,12 @@ flowchart LR
     Step3 -->|"Indexes Chunks into\nmcp_chunks"| Step4["Step 4: Build in IDE\n(searchProjectContext &\ngetBlueprint)"]
 ```
 
-## 2. Project Creation, Industry Extensibility & 7-Tool Wiring
+## 2. Project Creation, Industry Extensibility & 8-Tool Wiring
 
 | Codebase File | Plain-English Role |
 | :--- | :--- |
 | `client/src/pages/RecentList.jsx` & `components/RecentList/NewProjectModal.jsx` | Lists team projects (`/recent`), creates new projects (`POST /api/project/sync`), and stamps `industryType` (active launch vertical: `'commercial software development'`). |
-| `client/src/pages/RecentProjectChildPage.jsx` | Project hub mounted at `/project/:id`. Checks `activeProject.industryType === 'commercial software development'`, initializes default child records in Dexie, and renders the **7 Studio tool cards** (`AI API Model Config`, `REST API Builder`, `Database Schema`, `Project Document`, `Project Management`, `Testing Management`, `Stats`). |
+| `client/src/pages/RecentProjectChildPage.jsx` | Project hub mounted at `/project/:id`. Checks `activeProject.industryType === 'commercial software development'`, initializes default child records in Dexie, and renders the **8 Studio tool cards** (`Project Document`, `User Flow`, `Database Schema`, `REST API Builder`, `AI Config`, `Testing Management`, `Project Maintenance`, `Stats`). |
 | `typeToToolMap` in `RecentProjectChildPage.jsx` | Maps UI card types (`database`, `api`, `doc`, `management`, `testing`, `analytics`, `modelOptimizer`) to per-user RBAC boolean flags (`dbEditor`, `apiBuilder`, `docDesigner`, `agilePlanner`, `qaTesting`, `analytics`, `modelOptimizer`) stored on `Project.js`. |
 | `website/app/pricing/page.tsx` & `client/src/components/settings/BillingTab.jsx` | Implement the Coin-based Pay-As-You-Go pricing UI (1 Free Welcome Coin, Project Credit Coin, Project Renew Coin) and workspace coin status display. |
 
