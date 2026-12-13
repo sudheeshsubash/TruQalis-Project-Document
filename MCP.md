@@ -101,11 +101,11 @@ flowchart LR
 | `src/config/env.js` | Zod-validated environment config (MongoDB URI, Cloudflare/Gemini embedding settings, RRF weights, rate limits). |
 | `src/auth/projectKey.js` | Extracts `x-api-key` (`trq_mcp_...`) + `x-project-id`, hashes with SHA-256, and verifies against `Project.mcpSecretKey` using `crypto.timingSafeEqual` (including dummy compare on 404 to prevent timing attacks). |
 | `src/embeddings/` | Pluggable 768-dimension embedding engine (`provider.js`) supporting **Cloudflare Workers AI** (`cloudflare.js`, `@cf/baai/bge-base-en-v1.5`) and **Google Gemini** (`gemini.js`, `gemini-embedding-2`). |
-| `src/indexer/sync.js` & `chunkers/*.js` | **9 domain chunkers** (`project.js`, `database.js`, `diagrams.js`, `api.js`, `documents.js`, `tasks.js`, `testing.js`, `modelOptimizer.js`, `memory.js`). Hashes each sanitized chunk with SHA-256 so **only modified chunks** are re-embedded! |
+| `src/indexer/sync.js` & `chunkers/*.js` | **11 domain chunkers** (`project.js`, `database.js`, `diagrams.js`, `api.js`, `documents.js`, `tasks.js`, `testing.js`, `modelOptimizer.js`, `memory.js`, `screenFlow.js`, `agentConfig.js`). Hashes each sanitized chunk with SHA-256 so **only modified chunks** are re-embedded! |
 | `src/utils/redact.js`, `luhn.js`, `entropy.js` | **3-Layer Redactor:** Layer 1 regex signatures (API keys, JWTs, DB URIs), Layer 2 Luhn-checked payment cards + SSNs/emails/phones, Layer 3 Shannon high-entropy secret tokens. |
 | `src/retrieval/` | `search.js` (Atlas `$vectorSearch`), `bm25.js` (3-tier fallback: Atlas `$search` → Mongo `$text` → tokenized regex), `rrf.js` (Reciprocal Rank Fusion), and `blueprint.js` (`getBlueprint` + portable Markdown memory export). |
 | `src/guidance/instructions.js` | Serves exact syntax examples and guardrails via `getInstruction` so AI agents format DBML, slices, Mermaid, API docs, tasks, and tests cleanly on the first call. |
-| `src/writers/` | **8 structured writers:** `dbmlWriter.js`, `markdownWriter.js` (slices, architecture, research), `apiDocWriter.js`, `tasksWriter.js`, `testingWriter.js`, `modelConfigWriter.js`, `memoryWriter.js`, and `lifecycleWriter.js`. |
+| `src/writers/` | **10 structured writers:** `dbmlWriter.js`, `markdownWriter.js` (slices, architecture, research), `apiDocWriter.js`, `tasksWriter.js`, `testingWriter.js`, `modelConfigWriter.js`, `memoryWriter.js`, `screenFlowWriter.js`, `agentConfigWriter.js`, and `lifecycleWriter.js`. |
 | `src/transports/` | `mcp.js` (Streamable HTTP `POST /mcp` + legacy `GET /sse` & `POST /messages`), `rest.js` (`/api/v1/*`), and `openapi.js` (`GET /openapi.json` OpenAPI 3.1 generator). |
 
 *(On the Studio side, key creation and IDE copy-paste snippets live in `client/src/components/settings/McpIntegrationModal.jsx` and `client/src/components/settings/mcp/*`, backed by `GET / POST / DELETE /api/project/:projectId/mcp-key` in `server/controllers/projectController.js`.)*
@@ -115,7 +115,7 @@ flowchart LR
 | MCP Tool Name | REST Endpoint (`/api/v1/...`) | Underlying Handler | Purpose |
 | :--- | :--- | :--- | :--- |
 | `searchProjectContext` | `POST /api/v1/search` | `retrieval/search.js` | Hybrid vector + 3-tier BM25 lookup across any `section` or `"all"`. |
-| `getBlueprint` | `POST /api/v1/blueprint` | `retrieval/blueprint.js` | Paginated full-section reader (`schema`, `api`, `document_slices`, `architecture_diagram`, `research_data`, `test_cases`, `model_configuration`, `tasks`, `project_log`). |
+| `getBlueprint` | `POST /api/v1/blueprint` | `retrieval/blueprint.js` | Paginated full-section reader (`agent_config`, `schema`, `api`, `user_flow`, `document_slices`, `architecture_diagram`, `research_data`, `test_cases`, `model_configuration`, `tasks`, `project_log`). |
 | `getInstruction` | `POST /api/v1/instruction` | `guidance/instructions.js` | Returns syntax rules & examples before calling any write tool. |
 | `writeSchema` | `POST /api/v1/write/dbml` | `writers/dbmlWriter.js` | Merges DBML tables/collections, enums, and refs into Database Studio. |
 | `writeDocumentSlices` | `POST /api/v1/write/doc-slices` *(alias `/write/md`)* | `writers/markdownWriter.js` | Merges/appends categorized slices (`## [category] Title`) or renames slices. |
@@ -125,9 +125,11 @@ flowchart LR
 | `writeTasks` | `POST /api/v1/write/tasks` | `writers/tasksWriter.js` | Creates/updates Agile sprints and Kanban tasks from Markdown checklists. |
 | `writeTestCases` | `POST /api/v1/write/tests` | `writers/testingWriter.js` | Creates/updates QA test suites (`Functionality`, `Usability`, `Security`, `Performance`). |
 | `writeProjectLog` | `POST /api/v1/write/project-log` *(alias `/write/memory`)* | `writers/memoryWriter.js` | Saves `[decision]`, `[convention]`, `[handoff]`, and `[gotcha]` entries into `ProjectMemory` (auto-archiving older handoffs). |
-| `writePrompts` | `POST /api/v1/write/model-config` | `writers/modelConfigWriter.js` | Saves AI prompt profiles, variables, and model settings into AI Optimizer. |
+| `writePrompts` | `POST /api/v1/write/model-config` | `writers/modelConfigWriter.js` | Saves AI feature specs, variables, and model settings into AI Feature Planner. |
+| `writeUserFlow` | `POST /api/v1/write/user-flow` | `writers/screenFlowWriter.js` | Saves multi-flow screens, UX states, and navigation transitions into User Flow. |
+| `writeAgentConfig` | `POST /api/v1/write/agent-config` | `writers/agentConfigWriter.js` | Saves project-wide Enterprise Agent Config (stack, CLI commands, constitution rules, NFRs, ADRs, security/tenancy). |
 
-*(Utility REST endpoints: `GET /api/v1/memory/export`, `GET /api/v1/tools`, `POST /api/v1/tools/:toolName`, `POST /api/v1/index/sync`, `GET /api/v1/index/status`, and `GET /health`.)*
+*(Utility REST endpoints: `GET /api/v1/agent-config/export`, `GET /api/v1/memory/export`, `GET /api/v1/tools`, `POST /api/v1/tools/:toolName`, `POST /api/v1/index/sync`, `GET /api/v1/index/status`, and `GET /health`.)*
 
 ## 4. Where to Make Changes & Important Gotchas
 

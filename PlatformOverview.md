@@ -120,8 +120,8 @@ flowchart LR
 | Codebase File | Plain-English Role |
 | :--- | :--- |
 | `client/src/pages/RecentList.jsx` & `components/RecentList/NewProjectModal.jsx` | Lists team projects (`/recent`), creates new projects (`POST /api/project/sync`), and stamps `industryType` (active launch vertical: `'commercial software development'`). |
-| `client/src/pages/RecentProjectChildPage.jsx` | Project hub mounted at `/project/:id`. Checks `activeProject.industryType === 'commercial software development'`, initializes default child records in Dexie, and renders the **8 Studio tool cards** (`Project Document`, `User Flow`, `Database Schema`, `REST API Builder`, `AI Config`, `Testing Management`, `Project Maintenance`, `Stats`). |
-| `typeToToolMap` in `RecentProjectChildPage.jsx` | Maps UI card types (`database`, `api`, `doc`, `management`, `testing`, `analytics`, `modelOptimizer`) to per-user RBAC boolean flags (`dbEditor`, `apiBuilder`, `docDesigner`, `agilePlanner`, `qaTesting`, `analytics`, `modelOptimizer`) stored on `Project.js`. |
+| `client/src/pages/RecentProjectChildPage.jsx` | Project hub mounted at `/project/:id`. Checks `activeProject.industryType === 'commercial software development'`, initializes default child records in Dexie, renders the header modals (`Client Panel`, `Project Manage`, `MCP`, **`Agent Config`**), and renders the **8 Studio tool cards** (`Project Document`, `User Flow`, `Database Schema`, `REST API Builder`, `AI Feature Planner`, `Testing Management`, `Project Maintenance`, `Stats`). |
+| `typeToToolMap` in `RecentProjectChildPage.jsx` | Maps UI card types (`database`, `api`, `doc`, `screenFlow`, `management`, `testing`, `analytics`, `modelOptimizer`) to per-user RBAC boolean flags (`dbEditor`, `apiBuilder`, `docDesigner`, `screenDesigner`, `agilePlanner`, `qaTesting`, `analytics`, `modelOptimizer`) stored on `Project.js`. |
 | `website/app/pricing/page.tsx` & `client/src/components/settings/BillingTab.jsx` | Implement the Coin-based Pay-As-You-Go pricing UI (1 Free Welcome Coin, Project Credit Coin, Project Renew Coin) and workspace coin status display. |
 
 ## 3. Brand Logo & Color Token Reference

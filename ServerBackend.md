@@ -98,7 +98,9 @@ flowchart LR
 | `/api/designboard` | `designBoard.js` | `designBoardController.js` | Visual board pages (`DesignBoard`, `DesignBoardData`) |
 | `/api/management` | `management.js` | `managementController.js` | Kanban columns, sprints & tasks (`AgileManagement`, `ManagementColumn`, `ManagementSprint`, `ManagementTask`) |
 | `/api/testing` | `testingDesign.js` | `testingDesignController.js` | QA test suites (`TestingDesign`) |
-| `/api/model-optimizer` | `apiModelOptimizer.js` | `apiModelOptimizerController.js` | AI prompts, variables & parameters (`ApiModelOptimizer`) |
+| `/api/model-optimizer` | `apiModelOptimizer.js` | `apiModelOptimizerController.js` | AI Feature Planner specs, prompts & variables (`ApiModelOptimizer`) |
+| `/api/agent-config` | `agentConfig.js` | `agentConfigController.js` | Enterprise Agent Config constitution, stack, rules, NFRs & security (`AgentConfig`) |
+| `/api/screenflow` | `screenFlow.js` | `screenFlowController.js` | Visual user flows, screens & transitions (`ScreenFlow`) |
 | `/api/community` | `community.js` | *(inline)* | Creator blueprint authoring, tool visibility & publishing |
 | `/api/explore` | `explore.js` | *(inline)* | Public blueprint catalog, full payload fetch & download counter |
 | `/api/public` | `public.js` | `publicController.js` | Password-gated Client Transparency Portal & discussions |
@@ -108,7 +110,7 @@ flowchart LR
 
 1. **Identity & Multi-Tenancy (4):** `User.js`, `OTP.js`, `Team.js`, `TeamMembership.js`
 2. **Project Governance, Memory & Impact (8):** `Project.js`, `ProjectMemory.js`, `ChangeLog.js`, `LifecycleEvent.js`, `Dependency.js`, `ImpactReport.js`, `Notification.js`, `AiChat.js`
-3. **Studio Tool Artifacts (14):** `Diagram.js`, `DiagramData.js`, `DevelopmentDatabase.js`, `ApiDesign.js`, `FrdDocument.js`, `FrdDocumentData.js`, `DesignBoard.js`, `DesignBoardData.js`, `AgileManagement.js`, `ManagementColumn.js`, `ManagementSprint.js`, `ManagementTask.js`, `TestingDesign.js`, `ApiModelOptimizer.js`
+3. **Studio Tool Artifacts (16):** `Diagram.js`, `DiagramData.js`, `DevelopmentDatabase.js`, `ApiDesign.js`, `FrdDocument.js`, `FrdDocumentData.js`, `DesignBoard.js`, `DesignBoardData.js`, `AgileManagement.js`, `ManagementColumn.js`, `ManagementSprint.js`, `ManagementTask.js`, `TestingDesign.js`, `ApiModelOptimizer.js`, `ScreenFlow.js`, `AgentConfig.js`
 4. **Community Blueprints & Client Portal (8):** `Template.js`, `CommunityProject.js`, `CommunityDiagram.js`, `CommunityApi.js`, `CommunityFrd.js`, `CommunityTesting.js`, `BlueprintDownload.js`, `ClientDiscussion.js`
 
 ## 5. Where to Make Changes & Important Gotchas

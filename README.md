@@ -27,7 +27,7 @@ Every guide inside this folder is written in **clear, simple English** and follo
 ### 4. Backend & AI Integration Engineer (`server/`, `mcp/`)
 1. [**DeveloperSetup.md**](./DeveloperSetup.md) — Backend & MCP environment variables and Atlas vector index setup.
 2. [**ServerBackend.md**](./ServerBackend.md) — 14 Express route groups, L1/L2 cache invalidation, RBAC, and local-to-cloud sync.
-3. [**MCP.md**](./MCP.md) — 12 MCP tools, 9 chunkers, 8 structured writers, hybrid RRF search, and 3-layer PII/secret redactor.
+3. [**MCP.md**](./MCP.md) — 14 MCP tools, 11 chunkers, 10 structured writers, hybrid RRF search, and 3-layer PII/secret redactor.
 
 ---
 
@@ -36,7 +36,7 @@ Every guide inside this folder is written in **clear, simple English** and follo
 ```mermaid
 flowchart TB
     Overview["PlatformOverview.md\n& TechStack.md\n& DeveloperSetup.md"] --> PublicApps["Public Web Portals\n• WebsitePortal.md (website/)\n• TalentMarketplace.md (talents/)"]
-    Overview --> StudioApp["TruQalis Studio PWA (client/)\n• databaseTool.md\n• RestApiTool.md\n• documentSliceTool.md\n• UserFlowTool.md\n• ProjectManagementTool.md\n• TestingTool.md\n• AiApiModelConfigTool.md\n• StateTool.md\n• BluePrint.md & ClientPanel.md"]
+    Overview --> StudioApp["TruQalis Studio PWA (client/)\n• AgentConfigTool.md (Header Popup)\n• databaseTool.md\n• RestApiTool.md\n• documentSliceTool.md\n• UserFlowTool.md\n• ProjectManagementTool.md\n• TestingTool.md\n• AiApiModelConfigTool.md\n• StateTool.md\n• BluePrint.md & ClientPanel.md"]
     Overview --> AdminApp["Super-Admin Console (admin/)\n• AdminConsole.md"]
     Overview --> Backends["Core API & AI Servers\n• ServerBackend.md (server/)\n• MCP.md (mcp/)"]
 ```
@@ -65,7 +65,8 @@ flowchart TB
 | [**UserFlowTool.md**](./UserFlowTool.md) | Visual **User Flows**, 5-layer module planner, **Simulate** & Preview | `ScreenFlowPage.jsx`, `db.screenFlows`, `ScreenFlow`, `/api/screenflow/:id` & `writeUserFlow` |
 | [**ProjectManagementTool.md**](./ProjectManagementTool.md) | **Kanban Board**, **Sprint Planner**, **WBS** & **TimeFrame** schedule | `ManagementPage.jsx`, `Management*` models, `/api/management/*` & `tasksWriter.js` |
 | [**TestingTool.md**](./TestingTool.md) | **Functionality**, **Usability** & **Security** checklists + pass-rate bar | `TestingPage.jsx`, `TestingMetricsBar.jsx`, `TestingDesign`, `/api/testing/:id` & `testingWriter.js` |
-| [**AiApiModelConfigTool.md**](./AiApiModelConfigTool.md) | AI system prompts, `{{variables}}`, model dials & live cost calculator | `ApiModelOptimizerPage.jsx`, `TokenInspectorModal.jsx`, `ApiModelOptimizer` & `modelConfigWriter.js` |
+| [**AgentConfigTool.md**](./AgentConfigTool.md) | Project-wide coding agent constitution, presets, NFRs & `AGENTS.md` export | `AgentConfigModal.jsx`, direct MongoDB `/api/agent-config/:id` & `agentConfigWriter.js` |
+| [**AiApiModelConfigTool.md**](./AiApiModelConfigTool.md) | Visual **AI Feature Planner** (5-stage AI feature specs, RAG, tools/HITL & schemas) | `ApiModelOptimizerPage.jsx`, `components/AiConfig/*`, `ApiModelOptimizer` & `modelConfigWriter.js` |
 | [**StateTool.md**](./StateTool.md) | Project Health Score, coverage stats, velocity & **Ripple-Effect Warnings** | `AnalyticsPage.jsx`, `LifecycleContext`, `ImpactAnalysisContext`, `ImpactReport` & `lifecycleWriter.js` |
 
 ---
@@ -73,7 +74,7 @@ flowchart TB
 ### C. AI Connection, Cloud Backend, Architecture & Local Setup
 | File | Part 1: Simple Guide | Part 2: Developer Reference |
 | :--- | :--- | :--- |
-| [**MCP.md**](./MCP.md) | Connecting 13+ AI tools, Living Memory & automatic 3-layer secret shield | 12 MCP tools, `/api/v1/*` & `/mcp` transports, 9 chunkers, 8 writers & hybrid RRF search |
+| [**MCP.md**](./MCP.md) | Connecting 16+ AI tools, Living Memory & automatic 3-layer secret shield | 14 MCP tools, `/api/v1/*` & `/mcp` transports, 11 chunkers, 10 writers & hybrid RRF search |
 | [**ServerBackend.md**](./ServerBackend.md) | 3-layer team permissions, instant cloud backup & changes-only sync | `server/index.js` & `cluster.js`, L1/L2 cache, 14 route groups & all 34 Mongoose models |
 | [**AdminConsole.md**](./AdminConsole.md) | Two-step OTP admin gate, live platform totals & blueprint moderation | `admin/` Vite app (`AdminAuthContext.jsx`), 6 admin tabs, `adminAuth.js` & `dashboardController.js` |
 | [**TechStack.md**](./TechStack.md) | Why TruQalis feels instant, safe offline, and reliable in the cloud | Full 6-app stack matrix, stealth encrypted Dexie (`_pwa_runtime_asset_cache`), `sw.js` & Vite chunks |

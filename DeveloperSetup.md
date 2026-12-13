@@ -3,7 +3,7 @@
 ## Part 1: Simple Overview (How the Local Workspace Fits Together)
 The `d:\TruQalis` folder is a **monorepo** containing **six standalone apps**. The good news is that you do **not** have to run all six at the same time every day — you only start the apps related to what you are working on:
 
-* **Working on Studio tools (Database, API, Docs, Tasks, Testing, AI Config, Stats)?**
+* **Working on Studio tools (Database, API, Docs, Tasks, Testing, AI Feature Planner, Agent Config, Stats)?**
   Run **`server`** + **`client`**.
 * **Testing AI / IDE connections (Cursor, VS Code, Claude, Antigravity)?**
   Run **`server`** + **`client`** + **`mcp`**.
