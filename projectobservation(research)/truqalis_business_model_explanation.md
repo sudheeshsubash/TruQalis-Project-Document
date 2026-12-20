@@ -5,6 +5,8 @@
 
 ---
 
+![TruQalis Business Model & Growth Ecosystem](./truqalis_business_model_ecosystem.jpg)
+
 ## Strategic Flow
 
 ```mermaid
