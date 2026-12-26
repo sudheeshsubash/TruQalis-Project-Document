@@ -12,11 +12,11 @@ Behind the scenes, TruQalis is organized into **six specialized workspaces** tha
 
 | Part of TruQalis | Everyday Role | Why It Was Built This Way |
 | :--- | :--- | :--- |
-| **1. Public Website** | Main front door, guides, coin pricing, and new team sign-up | Loads instantly on phones and computers and makes learning & signing up effortless. |
+| **1. Public Website** | Main front door, visual guides, and free team sign-up | Loads instantly on phones and computers and makes learning & signing up effortless. |
 | **2. Talent Marketplace** | Directory of pre-vetted specialist software teams | Lets founders and agencies browse verified squads, past work, and clear deliverables fast. |
-| **3. TruQalis Studio App** | Daily workspace with all 7 project tools, Blueprints, and Client Panel | Installs like a clean desktop app, saves your work instantly on your computer, and even works smoothly if your internet flickers. |
+| **3. TruQalis Studio App** | Daily workspace with all 8 project tools, Blueprints, and Client Panel | Installs like a clean desktop app, saves your work instantly on your computer, and even works smoothly if your internet flickers. |
 | **4. Cloud Sync & Team Server** | Central brain for logins, team roles, permissions, and cloud backup | Keeps your whole team in sync across devices in fractions of a second while locking down private projects. |
-| **5. AI Connection Server (MCP)** | Universal smart bridge to 13+ AI coding and chat assistants | Feeds your AI assistants exact, verified project facts — without guessing and while hiding private secrets. |
+| **5. AI Connection Server (MCP)** | Universal smart bridge to 16+ AI coding and chat assistants | Feeds your AI assistants exact, verified project facts — without guessing and while hiding private secrets. |
 | **6. Super-Admin Console** | Platform operations & blueprint approval center | Keeps the platform healthy, protects accounts with two-step security codes, and reviews community templates for quality. |
 
 ---
@@ -67,12 +67,12 @@ TruQalis combines the **instant speed of a desktop app**, the **team collaborati
 ```mermaid
 flowchart TB
     subgraph WebApps["Public Next.js 16 / React 19 Portals"]
-        Website["website (Port 3000)\nLanding, Docs, Pricing & Team Registration"]
+        Website["website (Port 3000)\nLanding, Visual Docs & Free Team Registration"]
         Talents["talents (Port 3001)\nDomain Squads & Hiring Inquiries"]
     end
 
     subgraph ViteApps["Vite 6 / React 18 Applications"]
-        Client["client — TruQalis Studio PWA (Port 5173)\n7 Studios + Encrypted Dexie (_pwa_runtime_asset_cache)"]
+        Client["client — TruQalis Studio PWA (Port 5173)\n8 Studios + Encrypted Dexie (_pwa_runtime_asset_cache)"]
         Admin["admin — Super-Admin Console (Port 5174)\n2-Step Admin OTP + Platform Telemetry"]
     end
 
@@ -99,12 +99,13 @@ flowchart TB
 
 | Workspace | Directory | Core Runtime & Framework | Key Libraries & Engines |
 | :--- | :--- | :--- | :--- |
-| **`website`** | `d:\TruQalis\website` | Next.js `16.2`, React `19`, TypeScript `5.7` | Tailwind CSS `4.2`, Framer Motion `12`, `@base-ui/react`, `lucide-react`, `@vercel/analytics` |
+| **`website`** | `d:\TruQalis\website` | Next.js `16.2`, React `19`, TypeScript `5.7` | Tailwind CSS `4.2`, Framer Motion `12`, `@base-ui/react`, `lucide-react`, `sharp` `0.35`, `@vercel/analytics` |
 | **`talents`** | `d:\TruQalis\talents` | Next.js `16.2`, React `19`, TypeScript `5.7` | Tailwind CSS `4.2`, Framer Motion `12`, `lucide-react` |
-| **`client`** | `d:\TruQalis\client` | React `18.2`, Vite `6.4` (`es2022`), React Router `6.30` | `dexie` `3.2`, `@monaco-editor/react`, `@dbml/core`, `mermaid` `12`, `react-quill-new`, `@dnd-kit`, `js-tiktoken`, `jspdf`, `@douyinfe/semi-ui`, Tailwind `4.0` |
+| **`client`** | `d:\TruQalis\client` | React `18.2`, Vite `6.4` (`es2022`), React Router `6.30` | `dexie` `3.2`, `@xyflow/react` `13.1`, `elkjs` `0.12` (Web Worker), `html-to-image`, `@monaco-editor/react`, `@dbml/core`, `mermaid` `12`, `react-quill-new`, `@dnd-kit`, `js-tiktoken`, `jspdf`, `@douyinfe/semi-ui`, Tailwind `4.0` |
 | **`admin`** | `d:\TruQalis\admin` | React `18.2`, Vite `6.4`, React Router `6.30` | Tailwind CSS `4.0`, `lucide-react` |
 | **`server`** | `d:\TruQalis\server` | Node.js (CommonJS + `cluster.js`), Express `4.18` | `mongoose` `7.0`, `lru-cache` `11.5`, `ioredis` `6.0`, `jsonwebtoken`, `bcryptjs`, `helmet`, `compression`, `nodemailer` |
 | **`mcp`** | `d:\TruQalis\mcp` | Node.js `>=22` (ESM), Express `5.3` | `@modelcontextprotocol/sdk` `1.32`, `mongodb` `7.7` native driver, `@google/genai` + Cloudflare BGE embeddings, `zod` `4.6`, `pino`, `vitest` |
+| **`TRUQALIS platform AI video`** | `d:\TruQalis\TRUQALIS platform AI video` | Remotion `4`, React `18`, TypeScript `5.9` | Programmatic 1080p 60fps launch video studio (`edge-tts` neural voiceover, `numpy` soundtrack/SFX mastering, FFmpeg H.264/AAC encoding) |
 
 ## 3. Key Architectural Highlights Every Developer Should Know
 
@@ -117,8 +118,9 @@ flowchart TB
 * `<PwaOnlyRoute>` checks `display-mode: standalone` (installed desktop/mobile PWA). Regular browser visits to studio routes redirect to the marketing/download flow, while `/download`, `/client-portal/:id`, `/forgot-password`, and `/reset-password/:token` stay open in any browser.
 * `public/sw.js` caches the app shell (`truqalis-shell-v3`) for fast offline-resilient startup, paired with `vercel.json` cache-control headers so `sw.js` and `index.html` never serve stale builds.
 
-### C. Vite 14-Chunk Bundle Splitting (`client/vite.config.js`)
-* Heavy libraries (`vendor-monaco`, `vendor-mermaid`, `vendor-dbml`, `vendor-semi`, `vendor-pdf-export`, `vendor-quill`, `vendor-tiktoken`, etc.) are split into dedicated cached vendor chunks so switching studios stays fast.
+### C. Vite Multi-Chunk Bundle Splitting & Lockfile Sync (`client/vite.config.js`)
+* Heavy libraries (`vendor-xyflow`, `vendor-monaco`, `vendor-mermaid`, `vendor-dbml`, `vendor-semi`, `vendor-pdf-export`, `vendor-quill`, `vendor-tiktoken`, plus off-thread `elkLayout.worker.js`) are split into dedicated cached chunks so switching visual studios stays fast.
+* **Vercel CI Lockfile Rule:** Keep `client/pnpm-lock.yaml` in sync with `client/package.json` (`pnpm install --lockfile-only --no-frozen-lockfile`) whenever dependencies change, since Vercel runs `pnpm install --frozen-lockfile`.
 
 ### D. L1 RAM + L2 Redis Cache Hierarchy (`server/utils/cache.js` & `cluster.js`)
 * **L1 (`lru-cache`):** Serves hot team restore payloads directly from worker RAM in ~`0.17 ms`.

@@ -7,7 +7,7 @@ The `d:\TruQalis` folder is a **monorepo** containing **six standalone apps**. T
   Run **`server`** + **`client`**.
 * **Testing AI / IDE connections (Cursor, VS Code, Claude, Antigravity)?**
   Run **`server`** + **`client`** + **`mcp`**.
-* **Editing the landing page, pricing page, or public docs?**
+* **Editing the landing page, platform overview, or public docs?**
   Run **`website`** (plus **`server`** if testing team registration).
 * **Editing Domain Squads in the Talent Marketplace?**
   Run **`talents`**.

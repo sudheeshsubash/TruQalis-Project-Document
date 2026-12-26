@@ -30,7 +30,7 @@ Squads are vetted for real-world results in specific areas rather than claiming 
 
 ### 4. 100% Client Ownership & 0% Commission
 * Every line of code, design file, database plan, and document belongs **100% to your company**.
-* TruQalis charges **0% commission** on contracts between clients and squads (with upcoming **Lead Reveal Coins** letting squads unlock verified client briefs fairly without middleman cuts).
+* TruQalis charges **0% commission** on contracts between clients and squads — completely free to use with no middleman cuts or platform fees.
 
 ---
 
@@ -85,7 +85,7 @@ flowchart LR
 | File / Folder | Plain-English Role |
 | :--- | :--- |
 | `client/src/pages/MarketplacePage.jsx` | Mounted at `/marketplace` inside TruQalis Studio PWA for browsing client opportunity briefs and leads. |
-| `client/src/components/Marketplace/MarketplaceCard.jsx` & `LeadDetailsModal.jsx` | Renders opportunity brief cards and the detailed brief modal (seeded by `client/src/data/dummyMarketplaceLeads.js` ahead of Lead Reveal Coin rollout). |
+| `client/src/components/Marketplace/MarketplaceCard.jsx` & `LeadDetailsModal.jsx` | Renders opportunity brief cards and the detailed brief modal (seeded by `client/src/data/dummyMarketplaceLeads.js`). |
 
 ## 3. Where to Make Changes (Developer Tips)
 

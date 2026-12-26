@@ -34,7 +34,7 @@ Even if someone guessed a password, they still could not get inside without that
 
 ### 3. Workspaces Management
 * View all **Organization** and **Creator** workspaces across the platform.
-* Check member counts, active project allocations, coin/plan status, and workspace health to support growing customer teams smoothly.
+* Check member counts, active project allocations, and workspace health to support growing customer teams smoothly.
 
 ### 4. Projects Monitoring
 * Provides high-level operational visibility into platform-wide project activity, storage health, and system audit logs — helping administrators spot technical bottlenecks early while respecting team boundaries.
@@ -47,7 +47,7 @@ Before a Community Creator's template appears publicly inside **Blueprint Explor
 * **Approve** great blueprints for everyone to enjoy — or send incomplete ones back for improvement!
 
 ### 6. Studio Tools & Widgets Insights
-* Tracks overall adoption across TruQalis's 7 Studio tools and simulators (for example, seeing how frequently teams use the Database tool, API simulator, or Document Slices) so the TruQalis product team knows which tools users love most and where to invest next.
+* Tracks overall adoption across TruQalis's 8 Studio tools and simulators (for example, seeing how frequently teams use the Database tool, User Flow, API simulator, AI Feature Planner, or Document Slices) so the TruQalis product team knows which tools users love most and where to invest next.
 
 ---
 

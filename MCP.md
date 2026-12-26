@@ -59,7 +59,7 @@ In addition, every single project has its own locked boundary and unique secret 
 
 ---
 
-## Works with 13+ Popular AI & Coding Tools
+## Works with 16+ Popular AI & Coding Tools
 Inside TruQalis Studio, a built-in **1-Click Setup Guide** generates ready-to-copy connection settings for:
 * **AI Coding Editors:** Cursor, VS Code, Windsurf, Antigravity, Zed, Neovim
 * **Professional IDEs:** IntelliJ IDEA, PyCharm, WebStorm, Eclipse
@@ -126,7 +126,7 @@ flowchart LR
 | `writeTestCases` | `POST /api/v1/write/tests` | `writers/testingWriter.js` | Creates/updates QA test suites (`Functionality`, `Usability`, `Security`, `Performance`). |
 | `writeProjectLog` | `POST /api/v1/write/project-log` *(alias `/write/memory`)* | `writers/memoryWriter.js` | Saves `[decision]`, `[convention]`, `[handoff]`, and `[gotcha]` entries into `ProjectMemory` (auto-archiving older handoffs). |
 | `writePrompts` | `POST /api/v1/write/model-config` | `writers/modelConfigWriter.js` | Saves AI feature specs, variables, and model settings into AI Feature Planner. |
-| `writeUserFlow` | `POST /api/v1/write/user-flow` | `writers/screenFlowWriter.js` | Saves multi-flow screens, UX states, and navigation transitions into User Flow. |
+| `writeUserFlow` | `POST /api/v1/write/user-flow` | `writers/screenFlowWriter.js` | Saves multi-flow screens, Swimlane roles, Wireflow layout bricks, 5 UX states, and navigation transitions into User Flow Studio. |
 | `writeAgentConfig` | `POST /api/v1/write/agent-config` | `writers/agentConfigWriter.js` | Saves project-wide Enterprise Agent Config (stack, CLI commands, constitution rules, NFRs, ADRs, security/tenancy). |
 
 *(Utility REST endpoints: `GET /api/v1/agent-config/export`, `GET /api/v1/memory/export`, `GET /api/v1/tools`, `POST /api/v1/tools/:toolName`, `POST /api/v1/index/sync`, `GET /api/v1/index/status`, and `GET /health`.)*

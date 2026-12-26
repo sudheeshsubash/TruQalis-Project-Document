@@ -19,7 +19,7 @@ The **TruQalis Cloud Sync & Team Engine** is the quiet, reliable back-office bra
 TruQalis gives business owners complete peace of mind over who can view or edit sensitive client projects through **three clear layers of permissions**:
 
 #### Layer 1: Workspace Roles (Company-Wide)
-* **Owner:** Full control over the company workspace, billing coins, projects, and members.
+* **Owner:** Full control over the company workspace, settings, projects, and members.
 * **Admin:** Helps manage teammates, create projects, and oversee day-to-day operations.
 * **Member:** Collaborates on the specific projects they are invited into.
 
@@ -30,7 +30,7 @@ Inside each individual project, you can set a teammate's access level:
 * **Viewer:** Can read and inspect plans safely without changing anything.
 
 #### Layer 3: Individual Per-Tool Switches (Focus Without Clutter!)
-Not everyone needs to see all 7 Studio tools! Inside any project, you can turn individual tools **On** or **Off** per project or per teammate:
+Not everyone needs to see all 8 Studio tools! Inside any project, you can turn individual tools **On** or **Off** per project or per teammate:
 * Give your **Database Architect** access to *Database Schema* and *REST API Builder*.
 * Give your **Product Manager** access to *Project Document*, *Project Management*, and *Stats*.
 * Give your **QA Tester** access to *Testing Management* and *Project Document*.
@@ -90,7 +90,7 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | `/api/auth` | `auth.js` | `authController.js` | `/register-team`, `/check-workspace`, `/login`, `/verify-login-otp`, `/send-otp`, `/verify-otp`, `/send-admin-otp`, `/verify-admin-otp`, `/refresh-token`, `/switch-team`, `/forgot-password`, `/reset-password/:token`, `/me`, `/logout` |
 | `/api/team` | `team.js` | `teamController.js` | `GET / POST / PUT / DELETE /members`, `GET /memberships`, `PUT /settings` (`owner`, `admin`, `member` roles) |
-| `/api/project` | `project.js` | `projectController.js` | `POST /sync`, `POST /backup`, `GET /restore`, `GET /sync-delta`, `GET /accessible`, `DELETE /:projectId`, `/:projectId/members` (per-project roles + 7 tool toggles), `PUT /:projectId/transparency`, `/:projectId/mcp-key` |
+| `/api/project` | `project.js` | `projectController.js` | `POST /sync`, `POST /backup`, `GET /restore`, `GET /sync-delta`, `GET /accessible`, `DELETE /:projectId`, `/:projectId/members` (per-project roles + 8 tool toggles), `PUT /:projectId/transparency`, `/:projectId/mcp-key` |
 | `/api/diagram` | `diagram.js` | `diagramController.js` | Visual ERD sync & CRUD (`Diagram`, `DiagramData`) |
 | `/api/dev-db` | `devDb.js` | `devDbController.js` | Normalized SQL/NoSQL tables & mock data (`DevelopmentDatabase`) |
 | `/api/apidesign` | `apiDesign.js` | `apiDesignController.js` | REST API widgets & OpenAPI schemas (`ApiDesign`) |
@@ -100,7 +100,7 @@ flowchart LR
 | `/api/testing` | `testingDesign.js` | `testingDesignController.js` | QA test suites (`TestingDesign`) |
 | `/api/model-optimizer` | `apiModelOptimizer.js` | `apiModelOptimizerController.js` | AI Feature Planner specs, prompts & variables (`ApiModelOptimizer`) |
 | `/api/agent-config` | `agentConfig.js` | `agentConfigController.js` | Enterprise Agent Config constitution, stack, rules, NFRs & security (`AgentConfig`) |
-| `/api/screenflow` | `screenFlow.js` | `screenFlowController.js` | Visual user flows, screens & transitions (`ScreenFlow`) |
+| `/api/screenflow` | `screenFlow.js` | `screenFlowController.js` | Multi-view UserFlow flows, screens (roles, states, layoutSections, triggers, linkedEndpoints) & transitions (`ScreenFlow`) |
 | `/api/community` | `community.js` | *(inline)* | Creator blueprint authoring, tool visibility & publishing |
 | `/api/explore` | `explore.js` | *(inline)* | Public blueprint catalog, full payload fetch & download counter |
 | `/api/public` | `public.js` | `publicController.js` | Password-gated Client Transparency Portal & discussions |

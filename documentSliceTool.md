@@ -109,7 +109,7 @@ flowchart LR
 | `client/src/pages/DocDesignerPage.jsx` | Route page mounted at `/designer/:id`. |
 | `client/src/components/DocDesigner/DocStudio.jsx` | Top-level controller managing the 4 studio tabs (`Slice`, `Architecture`, `Research`, `Composer`), local/cloud persistence, and slice state. |
 | `DocDesigner/SubComponents/ResearchBoard.jsx` & `SliceCard.jsx` | Renders the grid of categorized **Slices**, search/category filters, Pin toggle, and status badges (`Drafting`, `Finalized`, `Archived`). |
-| `DocDesigner/SubComponents/EditOverlay.jsx` | Full modal editor for a single Slice, including category picker and the **Copy dropdown** (*Copy as Markdown* & *Copy as Plain Text*). |
+| `DocDesigner/SubComponents/EditOverlay.jsx` | Full modal editor for a single Slice, including category picker, normalized Quill/MCP dirty-state tracking (so MCP-authored slices do not falsely enable `Save`), custom React unsaved-changes confirmation modal, `@ Picker` cross-studio references, and the **Copy dropdown** (*Copy as Markdown* & *Copy as Plain Text*). |
 | `DocDesigner/SubComponents/Constants.js` | Defines the **16 official slice categories** (`overview`, `persona`, `functional`, `scope`, `uiux`, `data`, `integration`, `infrastructure`, `logic`, `security`, `milestones`, `legal`, `metrics`, `dev_preference`, `qa`, `ai_integration`). |
 | `DocDesigner/SubComponents/ArchitectureStudio.jsx` | Multi-sheet Mermaid diagram editor with wrapping sheet tabs, live `MermaidRenderer.jsx`, starter snippets (`DiagramTemplates.js`), and image download. |
 | `DocDesigner/SubComponents/MarketResearchStudio.jsx` | Multi-sheet spreadsheet editor (`columns` + `rows`) for Competitor Matrices, TAM/SAM/SOM, SWOT, and Persona tables. |

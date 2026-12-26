@@ -1,4 +1,4 @@
-# TruQalis Platform Overview — Vision, Problems Solved & Coin Pricing
+# TruQalis Platform Overview — Vision, Problems Solved & Free Access
 
 ## What Is TruQalis?
 **TruQalis** is an all-in-one business workspace that brings **human thinking, AI tools, clear project plans, team collaboration, and client trust** together under one roof.
@@ -36,7 +36,7 @@ TruQalis bridges that gap: **Humans design the business rules visually, and AI b
 - **Beats AI Memory Limits:** Sends compact, focused pieces instead of overwhelming AI chat windows with massive documents.
 - **Keeps Plans Fresh:** Updates automatically propagate to connected AI tools whenever your team changes a table or requirement.
 - **Adds Industry Knowledge:** Community Blueprints provide proven patterns for healthcare, fintech, e-commerce, billing, security, and 50+ integrations.
-- **Connects Tools Directly:** Works with 13+ AI coding editors and chat tools in one unified workspace.
+- **Connects Tools Directly:** Works with 16+ AI coding editors and chat tools in one unified workspace.
 - **Improves Prompt Quality:** Test, version, and track AI costs in the dedicated AI API Model Config Tool.
 
 ---
@@ -71,19 +71,17 @@ TruQalis is built to expand across multiple service industries one by one:
 
 ---
 
-## Fair Coin-Based Pricing (Pay Only When You Build — Zero Subscriptions!)
-Most software platforms trap agencies into paying expensive monthly "per-seat" subscriptions — even during quiet months while waiting for a client to reply.
+## 100% Free to Use — Zero Subscriptions, No Payment Method, Zero Cost
+Most software platforms trap teams into paying expensive monthly per-seat subscriptions or complex usage tiers before they even ship a single release.
 
-TruQalis has **zero monthly subscriptions** and **zero per-seat fees**. Instead, it uses simple **Pay-As-You-Go Coins**:
+**TruQalis is completely free to use** — with **no payment method required, no credit card, no subscriptions, and zero cost** to use the platform:
 
-| Coin / Benefit | How It Works | What You Get |
-| :--- | :--- | :--- |
-| **Welcome Gift (1 Free Coin)** | Automatically gifted to every new verified account | Launch and build your very first full project for **30 calendar days** completely free — no credit card required! |
-| **Project Credit Coin** | **1 Coin** launches **1 brand-new project** | **30 full days** of 100% unlocked access to all 8 Studio tools, all AI Connection (MCP) features, Living Project Memory, and **unlimited teammates**. |
-| **Project Renew Coin** | **1 Coin** extends or wakes up any existing project | Adds **+30 calendar days** anytime. If a project expires while you wait 3 or 6 months for client feedback, **0% of your data is lost** and it costs **\$0** while resting! |
-| **Lead Reveal Coin** *(Upcoming)* | Unlocks verified client project briefs in the Talent Marketplace | Connect directly with real clients while TruQalis takes **0% commission** from your project earnings! |
-
-> **Clear & Honest Rule:** Once a Coin is used to start or renew a 30-day project window, that activation is final and single-use — and while a project is resting between phases, you never pay a single penny.
+| Access Area | Availability | What You Get |
+| :--- | :---: | :--- |
+| **All 8 Core Studio Tools** | **100% Free** | Full access to Project Document, User Flow, Database Schema, REST API Builder, AI Feature Planner, Testing Management, Project Maintenance, and Stats. |
+| **AI Connection (MCP) & Agent Config** | **100% Free** | Connect Cursor, Claude, Antigravity, VS Code, Windsurf, ChatGPT, and 16+ AI tools with Living Project Memory and `AGENTS.md` / `CLAUDE.md` exports. |
+| **Team Collaboration & Blueprints** | **100% Free** | Collaborate across roles with per-tool permissions, clone Community Blueprints, and keep all project data safely synced to the cloud at **$0 cost**. |
+| **No Payment Method Required** | **Zero Cost** | Sign up and start building immediately — no billing setup, no expiring trial windows, and no hidden fees. |
 
 ---
 
@@ -104,7 +102,7 @@ TruQalis has **zero monthly subscriptions** and **zero per-seat fees**. Instead,
 
 # Part 2: Developer Reference
 
-> **For Developers:** This section connects TruQalis's product workflow, industry extensibility, Coin billing, and brand design tokens directly to their code implementations across the monorepo.
+> **For Developers:** This section connects TruQalis's product workflow, industry extensibility, and brand design tokens directly to their code implementations across the monorepo.
 
 ## 1. How the 4-Step Product Flow Maps to Code
 
@@ -122,7 +120,6 @@ flowchart LR
 | `client/src/pages/RecentList.jsx` & `components/RecentList/NewProjectModal.jsx` | Lists team projects (`/recent`), creates new projects (`POST /api/project/sync`), and stamps `industryType` (active launch vertical: `'commercial software development'`). |
 | `client/src/pages/RecentProjectChildPage.jsx` | Project hub mounted at `/project/:id`. Checks `activeProject.industryType === 'commercial software development'`, initializes default child records in Dexie, renders the header modals (`Client Panel`, `Project Manage`, `MCP`, **`Agent Config`**), and renders the **8 Studio tool cards** (`Project Document`, `User Flow`, `Database Schema`, `REST API Builder`, `AI Feature Planner`, `Testing Management`, `Project Maintenance`, `Stats`). |
 | `typeToToolMap` in `RecentProjectChildPage.jsx` | Maps UI card types (`database`, `api`, `doc`, `screenFlow`, `management`, `testing`, `analytics`, `modelOptimizer`) to per-user RBAC boolean flags (`dbEditor`, `apiBuilder`, `docDesigner`, `screenDesigner`, `agilePlanner`, `qaTesting`, `analytics`, `modelOptimizer`) stored on `Project.js`. |
-| `website/app/pricing/page.tsx` & `client/src/components/settings/BillingTab.jsx` | Implement the Coin-based Pay-As-You-Go pricing UI (1 Free Welcome Coin, Project Credit Coin, Project Renew Coin) and workspace coin status display. |
 
 ## 3. Brand Logo & Color Token Reference
 
